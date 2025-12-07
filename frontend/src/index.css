@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Premium gradient overlays */
+  ::before {
+    content: '';
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300 relative overflow-hidden;
+  }
+
+  .btn::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  }
+
+  .btn:hover::before {
+    @apply opacity-100;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-700 hover:to-primary-600 active:from-primary-800 active:to-primary-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/10 backdrop-blur-md text-white hover:bg-white/20 border border-white/20 hover:border-white/30 active:bg-white/30 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 active:from-red-800 active:to-red-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+  }
+
+  /* Glassmorphic input */
+  .input {
+    @apply w-full px-4 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all duration-300;
+  }
+
+  .input::placeholder {
+    @apply text-gray-400;
+  }
+
+  /* Glassmorphic card */
+  .card {
+    @apply bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-6 transform transition-all duration-300 hover:bg-white/15 hover:border-white/30;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+  }
+
+  .card:hover {
+    @apply -translate-y-1 shadow-2xl;
+  }
+
+  /* subtle animations */
+  .fade-in {
+    animation: fadeIn 300ms ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scale in animation */
+  .scale-in {
+    animation: scaleIn 300ms ease-out;
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Slide up animation */
+  .slide-up {
+    animation: slideUp 400ms ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-primary-300 ring-offset-0;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-white/10 to-white/5 rounded-md animate-pulse;
+  }
+
+  /* Floating action button premium */
+  .fab {
+    @apply fixed bottom-6 right-6 z-50 bg-gradient-to-br from-primary-500 to-primary-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:shadow-primary-500/50 hover:-translate-y-1 active:scale-95;
+  }
+
+  /* Crossfade for skeleton -> content */
+  .content-fade {
+    @apply transition-opacity duration-500 ease-in-out opacity-0;
+  }
+  .content-fade.show {
+    @apply opacity-100;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  /* Badge animations */
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300;
+  }
+
+  /* Pulse animation for status */
+  .pulse-dot {
+    @apply w-3 h-3 rounded-full animate-pulse;
+  }
+
+  /* Hit target helper for touch devices */
+  .hit-target {
+    @apply min-h-[48px] px-2 rounded-md;
+  }
+
+  /* Shimmer effect for loading */
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Bounce animation */
+  @keyframes bounce-in {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .bounce-in {
+    animation: bounce-in 2s infinite;
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  }
+}
+
+@layer base {
+  /* container tweak for consistent horizontal padding */
+  .app-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
